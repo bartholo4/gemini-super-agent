@@ -1,11 +1,11 @@
 # Gemini Super Agent (`Gysa`) Project State
 
-- **Last Updated**: 2026-11-27
-- **Current Phase**: Architecture Blueprint & Frontier Benchmark Baseline Published (Public OSS Repository Initialized)
+- **Last Updated**: 2026-11-28
+- **Current Phase**: Public Architecture Showcase & Pre-Release Polish (4K Diagram + README Refresh + OPSEC Verified)
 
 ## Current Baseline
 
-1. **Repository Scaffolded & Published**: Public repository initialized under MIT License with `README.md`, `STATE.md`, `INDEX.md`, `LICENSE`, `.gitignore`, `docs/super-agent-research.md`, and `docs/gysa-roadmap.md`.
+1. **Repository & Public Showcase Ready**: Public repository scaffolded under MIT License with `README.md`, `STATE.md`, `INDEX.md`, `LICENSE`, `.gitignore`, 4K sanitized visual architecture diagram (`docs/assets/architecture.png`), `docs/super-agent-research.md`, and `docs/gysa-roadmap.md`.
 2. **Frontier Super Agent Benchmark Completed** (`docs/super-agent-research.md`):
    - **DeepSeek / DSH Super-agent**: Verified primary source architecture of `deepseek-ai/deepseek-harness` (Cordis composable runtime) and `deepseek-ai/dsh-superagent-prototype` (single-writer Engine, transactional `Effects`/`Outbox`, dual-path admission, `observe` shadow mode, immutable `Mandate`, +1 human-priority slot, 5-second background shell demotion), debunking 3 widespread community misconceptions.
    - **OpenAI Dots & Unified-Entry Frontier**: Benchmarked OpenAI Dots, Claude Duet/Cowork/Dispatch/Code, Manus, OpenClaw (including `CVE-2026-25253`, ClawHavoc, and Heartbeat token-burn lessons), Cognition Devin Bots, and Perplexity Computer Multiagent.
