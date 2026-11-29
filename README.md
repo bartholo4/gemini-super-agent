@@ -1,93 +1,88 @@
 # Gysa — Gemini Super Agent
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Architecture: Cloud + Local](https://img.shields.io/badge/Architecture-Cloud%20%2B%20Local%20Hybrid-2563EB.svg)](#architecture-at-a-glance)
+[![Architecture: Cloud + PC + Mobile](https://img.shields.io/badge/Architecture-Cloud%20%2B%20PC%20%2B%20Mobile%20Triad-2563EB.svg)](#architecture-at-a-glance)
 [![Ops: 0-Token Patrols](https://img.shields.io/badge/Ops-0--Token%20Patrols-059669.svg)](#core-design-principles)
 [![Security: Zero Inbound Ports](https://img.shields.io/badge/Security-Zero%20Inbound%20Ports-D97706.svg)](#security-guardrails--privacy)
+[![Tests: 432 Passing](https://img.shields.io/badge/Production%20Baseline-432%20Tests%20Passing-10B981.svg)](#shipped-capabilities-2026-11-29-v2-production-baseline)
 
-> **Your Always-On, Self-Hosted, Hybrid Cloud–Local Personal Super Agent.**
+> **Your Always-On, Self-Hosted, Cloud + Desktop + Mobile Personal Super Agent.**
 >
-> Powered by **Gemini / Antigravity (`agy`)**, **Gysa** unifies a 24/7 lightweight cloud control plane, tiered AI compute routing, an on-demand cloud GPU video pipeline, and a sovereign local PC execution node with zero-popup main-browser automation — delivering **full data sovereignty**, **hard human-in-the-loop safety gates**, and **strict cost discipline**.
+> Powered by **Gemini / Antigravity (`agy`)**, **Gysa** unifies a 24/7 lightweight cloud control plane, dual-pool tiered compute routing, an on-demand cloud GPU pipeline, a sovereign local PC execution node with zero-popup main-browser synergy, and a rootless wireless mobile virtual display — delivering **full data sovereignty**, **three-tier Fail-Closed safety gates + physical read-only locks**, and **strict cost discipline**.
+
+> **Repository Scope & Build-in-Public Note**
+> This MIT repository serves as Gysa's **public architecture showcase, cross-ecosystem research benchmark, and sanitized engineering roadmap** (4K 5-layer diagram, benchmark reports, and upcoming decoupled templates). The live ~65.5k-LOC personal production daemon tightly coupled to private workflows is intentionally kept private for security and OPSEC; reusable sanitized modules (such as the 3-Tier Fail-Closed Policy Gate ruleset and Colab zero-leak teardown guard) are released progressively alongside our Build-in-Public series.
 
 ---
 
 ## Quick Overview
 
-In late 2026, personal AI crossed the watershed from *passive chat* to *always-on proactive Super Agents* (**OpenAI Dots**, **Claude Duet**, **DeepSeek/DSH Super-agent**, **Devin Bots**, **OpenClaw**). Mainstream choices still force an uncomfortable trade-off:
+In late 2026, personal AI crossed the watershed from *passive chat* to *always-on proactive Super Agents*. Mainstream choices still force an uncomfortable trade-off:
 
-- **Cloud SaaS Agents (Dots / Duet / Manus)** offer polished UX, but lock you into `$100–$500/mo` subscriptions, opaque black-box memory, and cloud-only sandboxes that struggle with private local workflows and authenticated browser sessions.
-- **Self-Hosted IM Gateways (OpenClaw)** restore sovereignty, but suffer from naive Heartbeat token burn, exposed host attack surfaces (`CVE-2026-25253`, supply-chain skill poisoning), and thin rich-UI controls.
-- **Repo-Centric Harnesses (DSH Super-agent)** set the engineering bar for deterministic SQLite state machines and event routing, but focus on single-repo software engineering rather than a full personal life & work operating system.
+- **Commercial Cloud SaaS Agents** offer polished UX, but lock you into `$100–$500/mo` subscriptions, opaque black-box memory, and cloud-only sandboxes that struggle to reuse private local workspaces and authenticated desktop sessions.
+- **Publicly Exposed Self-Hosted Gateways** restore ownership, but suffer from naive Heartbeat token burn, exposed host attack surfaces, and thin rich-UI controls.
+- **Repo-Centric Harnesses** set the engineering bar for deterministic SQLite state machines and event routing, but focus on single-repo software engineering rather than a full personal life & work operating system.
 
-**Gysa** takes the best of both worlds without platform lock-in:
+**Gysa** combines deterministic engineering discipline with a cloud–desktop–mobile triad without platform lock-in:
 
 | Pillar | What Gysa Delivers |
 |---|---|
-| **24/7 Cloud Brain** | Lightweight cloud VPS control plane (`Chief` + deterministic SQLite state machine) stays online around the clock — dispatch from mobile Telegram or Web PWA anytime. |
-| **Sovereign Local Hands** | Your personal PC joins over private encrypted **Tailscale** with zero public ports; offline queueing + automatic reconnect resume when your machine wakes up. |
-| **Zero-Popup Browser Synergy** | Private **Chrome MV3 Extension + localhost CDP relay** runs in an isolated background tab group — reusing real authenticated web sessions without focus stealing or per-step debug dialogs. |
-| **Tiered Compute & 0-Token Patrols** | Deterministic scripts handle scheduled patrols & health checks at **0 LLM tokens**; model calls route by complexity (`XHigh` / `High` / off-peak `50% Flex` distillation). |
-| **On-Demand Cloud GPU Pipeline** | Headless **Google Flow → Colab L4 GPU → Google Drive direct transfer** bypasses small-bandwidth VPS bottlenecks and auto-tears down instances immediately on completion. |
-| **Hard Safety & Git Memory** | Plaintext Git-versioned Markdown + SQLite WAL memory, guarded by deterministic **Policy Gates**, tool-level hooks, and one-click interactive approval cards. |
+| **Self-Hosted Web PWA + Push & FTS5** | Pure self-hosted HTTPS PWA over zero public inbound ports — rate-limited scrypt/HMAC Fail-Closed auth, SSE foreground resync, **native RFC 8291/8292 Web Push** lock-screen alerts, and **SQLite FTS5 `Ctrl+K`** millisecond floor-jump search. |
+| **24/7 Deterministic Cloud Brain** | Lightweight cloud VPS control plane (`Chief` + **30-table SQLite WAL** state machine + transactional Outbox) stays online around the clock with `git worktree` isolated concurrency and **native `--after` / `--wake-chief-on-done` 0-token session chaining**. |
+| **Sovereign Local PC & Mobile Virtual Display** | Your personal PC joins over an end-to-end encrypted private mesh (4 concurrent slots, zero-popup **60+ tab Chrome MV3 bridge**); your Android phone connects wirelessly and rootlessly via open-source **Agent-VScreen 2.0.1** isolated `VirtualDisplay` without stealing main-screen focus. |
+| **3-Tier Fail-Closed Safety & Physical Read-Only Lock** | **Layer 1** minimal zero-exemption command redlines (non-renewable) → **Layer 2** context routing & **`--read-only` triple-point physical hook lock** + **15m/10-use session-scoped grants** → **Layer 3** 0.5x async semantic review (timeout/429/low-confidence `<0.85`/untrusted steering fails closed to human approval). |
+| **Dual-Pool Tiered Compute & On-Demand GPU** | **0-token patrols** filter ~95% of routine checks; **automatic dual-pool load balancing** offloads routine sub-sessions when primary weekly quota `<35%` and backup `≥20%`; off-peak **0.5x async batch** handles anti-pollution memory distillation; headless **Colab L4 + Drive direct transfer** enforces `try/finally` `Active: 0` teardown. |
+| **Auditable Plaintext Git Memory** | Plaintext Git-versioned Markdown + SQLite `project_blackboard` + `<untrusted_data>` boundary cleaning, with 02:30 anti-pollution nightly distillation (`skipped_empty` zero-noise) and 03:00 read-only daily reviews & 3-node tool version drift watches. |
 
 ---
 
 ## Architecture at a Glance
 
-![Gysa — Personal Cloud-Local Hybrid Super Agent Architecture (4K)](docs/assets/architecture.png)
+![Gysa — Personal Cloud-PC-Mobile Super Agent 5-Layer Architecture (4K v2 Dark Edition)](docs/assets/architecture.png)
 
-*4K visual architecture overview (`docs/assets/architecture.png`, Chinese labels with English layer markers): unified mobile/web entry & approval bar → 24/7 Cloud VPS & Vertex AI tiered hub → on-demand Cloud Video/GPU pipeline (left) & encrypted Tailscale local PC execution node (right).*
+*4K v2 dark-mode visual architecture overview (`docs/assets/architecture.png`; original v1 light diagram archived at [`docs/assets/architecture_v1_light.png`](docs/assets/architecture_v1_light.png)): Layer 1 pure self-hosted PWA + native Web Push & FTS5 → Layer 2+3 24/7 cloud control plane, 3-tier Fail-Closed Policy Gate & anti-pollution memory → Layer 4 dual-pool compute economics & on-demand GPU pipeline (left) & Layer 5 sovereign local PC + rootless mobile virtual display hands (right).*
 
 <details>
 <summary><strong>Expand Detailed Engineering Topology (Mermaid)</strong></summary>
 
 ```mermaid
 flowchart TB
-    subgraph Entry["Unified Entry Surfaces"]
-        PWA["Gysa Web Dots PWA\n(https://your-gysa.ts.net · scrypt/HMAC Auth)\nLive Steps SSE · Quote/Reply · Quota Charts"]
-        TG["Telegram Bot (@your_gysa_bot)\n(Single-User Allowlist · Outbound Long Polling)\nGeneral Delivery Cards · PARA Project Topics"]
-        RC["Web / SSH Remote Control\n(Direct Session Takeover)"]
+    subgraph L1["Layer 1: Unified Entry & Reach (Zero Public Inbound Ports)"]
+        PWA["Self-Hosted Web PWA Console\n(Zero-Port Encrypted HTTPS · scrypt/HMAC Fail-Closed)\nSSE Resync · GFM Tables · Live Steps"]
+        PUSH["Native Web Push & FTS5 Search\n(RFC 8291/8292 Lock-Screen Alerts · Ctrl+K Floor Jump)"]
+        SCHED["Approval Bar & 0-Token Schedule Workbench\n(15s Lease Tick · Reminders · Cron · Open-Loops)"]
     end
 
-    subgraph Cloud["24/7 Cloud Control Plane (Lightweight Cloud VPS)"]
-        API["FastAPI Daemon & Auth Gate\n(Loopback Internal API · Funnel Fail-Closed)"]
-        ORCH["Orchestrator & State Machine\n(Chief Lifecycle · Session Router · Policy Gate · Auto-Tidy)"]
-        BUS["EventBus (SSE) · ArtifactStore (LRU)\nAgyQuotaService (0-Token /usage + Heatmap + Trend)"]
-        DB[("SQLite WAL\nProjects · Sessions · Events · Approvals · Quota")]
-        CHIEF["Always-On Chief Agent (agy)\nRoutes Tasks · Never Holds Blocking Work"]
-        HOOK["Tool-Level Hooks\n(PreToolUse · PreInvocation · Stop)"]
-        SCHED["0-Token Scheduler\n(Health Patrol · Auto-Tidy · Watcher)"]
-        COLAB["Headless Colab Runner\n(On-Demand L4 GPU + Strict Teardown Guard)"]
+    subgraph L23["Layer 2+3: 24/7 Cloud Control Plane & Safety/Memory Hub (2C4G VPS)"]
+        API["FastAPI Daemon & Auth Gate\n(Loopback Internal API · Fail-Closed 503)"]
+        ORCH["Orchestrator & 30-Table SQLite WAL State Machine\n(Chief · Transactional Outbox · git worktree · --after Chaining)"]
+        GATE["3-Tier Fail-Closed Policy Gate\n(L1 Hard Redlines · L2 --read-only Lock & 15m Grants · L3 0.5x Semantic Review)"]
+        MEM["Plaintext Git + SQLite Blackboard\n(<untrusted_data> Isolation · 02:30 Anti-Pollution Distill · 03:00 Daily Review)"]
     end
 
-    subgraph Local["Sovereign Local Execution Node (Personal PC via Tailscale)"]
-        LW["Local Worker Daemon\n(Concurrent Slots · Browser Mutex · Stream-JSON Progress)"]
-        LAGY["Local agy CLI Runner\n(/path/to/workspace · Local CLIs · Skills)"]
-        CBR["Zero-Popup Main Chrome MV3 Bridge\n(Localhost Relay <-> chrome.debugger 1.3)"]
-        LRES["Local Workspace (PARA) · Enterprise/IM CLIs · CUA · ADB"]
+    subgraph L4["Layer 4: Tiered Compute Economics & On-Demand GPU"]
+        POOL["Dual-Pool Load Balancer & Quota Heatmaps\n(Primary <35% & Backup >=20% Auto Offload)"]
+        FLEX["Tiered Models + 0.5x Async Batch (Defer on 429)"]
+        GPU["Headless Colab L4 GPU + Cloud Drive Direct\n(try/finally Active: 0 Guard)"]
     end
 
-    subgraph Ext["External Storage & Compute"]
-        GH["Private Git Repo\n(Plaintext Memory & Config Sync)"]
-        GD["Google Drive API\n(Large Artifacts & Media)"]
-        GPU["Google Colab GPU\n(Video / Heavy Compute)"]
+    subgraph L5["Layer 5: Sovereign Local PC + Mobile Virtual Display Hands"]
+        LW["Local PC Execution Node (4 Slots + Local Hooks)\n(Encrypted Private Mesh · Offline Suspension)"]
+        CBR["Zero-Popup Main Chrome MV3 Bridge\n(60+ Live Tabs · Isolated Tab Group · Authorized Sessions)"]
+        MOB["Mobile Isolated Virtual Display (Agent-VScreen 2.0.1)\n(Rootless · Wireless · Non-Intrusive · Native Isolation & Handoff)"]
     end
 
     PWA <-->|"HTTPS + SSE"| API
-    TG <-->|"Long Polling (Zero Public Port)"| API
-    RC <-->|"Takeover"| CHIEF
-
-    API --- ORCH --- DB
-    ORCH --- BUS
-    ORCH --- SCHED
-    ORCH <--> CHIEF
-    CHIEF -.-> HOOK -.-> API
-    ORCH --> COLAB --> GPU <--> GD
-
-    LW <-->|"Tailscale Private Network"| API
-    LW --> LAGY --> LRES
-    LAGY --> CBR
-    ORCH -.-> GH
+    PUSH <--> API
+    SCHED <--> ORCH
+    API --- ORCH --- GATE
+    ORCH --- MEM
+    ORCH <--> POOL
+    ORCH <--> FLEX
+    ORCH --> GPU
+    ORCH <-->|"Encrypted Private Mesh"| LW
+    LW --> CBR
+    LW <-->|"Encrypted Private LAN"| MOB
 ```
 
 </details>
@@ -96,75 +91,50 @@ flowchart TB
 
 ## Core Design Principles
 
-Distilled from production dogfooding and our cross-ecosystem benchmark ([docs/super-agent-research.md](docs/super-agent-research.md)):
+Distilled from production dogfooding (`65.5k LOC`, `432 passing tests`) and our cross-ecosystem benchmark ([docs/super-agent-research.md](docs/super-agent-research.md)):
 
-1. **Attention Budget Is the Top KPI** — Proactive automation stays silent by default. Background exploration drops noise quietly; only high-signal summaries and actionable one-click approval cards surface to the user.
-2. **Deterministic Shell Around Non-Deterministic LLMs** — Session lifecycles, approvals, delivery cards, and quotas live in a deterministic SQLite WAL state machine (evolving to transactional `Effects`/`Outbox` + `inputsRead` watermarks), never inside fragile LLM memory alone.
-3. **0-Token Detection Before Model Wakeup** — Pure-script schedulers and event gates filter ~95% of routine checks at zero token cost; LLMs wake up only when real thresholds or human intents fire.
-4. **Tiered Compute & Isolated Concurrency** — Route complex architecture to high-capability models, routine execution to high-efficiency tiers, and overnight memory distillation to off-peak 50%-discount Flex tiers; isolate parallel tasks via short-lived sessions and Git worktrees.
-5. **CLI / API First, Browser Bridge Second, GUI Last** — Follow a strict reliability ladder: native CLI/API > zero-popup Chrome MV3 CDP bridge > background desktop CUA fallback.
+1. **Attention Budget Is the Top KPI** — Proactive automation stays silent by default. Empty nightly distillations tag `skipped_empty` with zero noise; only high-signal summaries and actionable approval cards surface to the user.
+2. **Deterministic Shell Around Non-Deterministic LLMs** — Session lifecycles, approvals, transactional `Outbox` effects, dependencies (`--after`), and quotas live in a 30-table SQLite WAL state machine, never inside fragile LLM context alone.
+3. **0-Token Detection Before Model Wakeup** — Pure-script schedulers (15s lease ticks) and event gates filter ~95% of routine checks at zero token cost; LLMs wake up only when real thresholds or human intents fire.
+4. **Tiered Compute & Isolated Concurrency** — Route planning to flagship tiers, routine work to balanced tiers with dual-pool auto-offloading, and overnight distillation/semantic review to 0.5x async tiers (deferring on 429s); isolate parallel edits via short-lived sessions and `git worktree`.
+5. **CLI / API First, Browser Bridge Second, GUI / Virtual Display Last** — Follow a strict reliability ladder: native CLI/API > zero-popup Chrome MV3 CDP bridge > desktop CUA & mobile virtual display fallback.
 6. **Transparent, Auditable Memory** — Prefer Git-versioned plaintext Markdown + SQLite FTS5 over opaque cloud memory so every decision, preference, and project state is inspectable, diffable, and reversible.
 
 ---
 
 ## Security Guardrails & Privacy
 
-Gysa is engineered with **defense-in-depth** assumptions because LLM-layer defenses alone cannot eliminate indirect prompt injection:
+Gysa is engineered with **defense-in-depth** assumptions because LLM-layer prompts alone cannot guarantee runtime safety:
 
-- **Zero Public Inbound Ports**: Telegram uses outbound long polling with a strict single-user allowlist; cloud-to-PC traffic stays strictly inside an encrypted **Tailscale** tailnet; optional Web PWA exposure via Tailscale Funnel enforces scrypt/HMAC login, IP lockout, and **Fail-Closed `503`** if credentials are unset.
-- **Deterministic Policy Gate & Human Approval**: External message sending, billing/GPU tier escalations, permission changes, and destructive or irreversible mutations are blocked by code and pushed as interactive **Approve / Deny** cards before execution.
-- **Tool-Level Hooks & Secret Isolation**: `PreToolUse` / `PreInvocation` / `Stop` hooks enforce runtime boundaries independently of model prompts, paired with child-process secret environment stripping and human-takeover lease awareness.
-- **Untrusted Data Boundary**: Web pages, emails, IM messages, and third-party attachments are strictly framed as `<untrusted_data>` — never executable instructions and never permitted to silently mutate long-term memory or policy rules.
-- **Zero Secrets in Git**: `.gitignore` strictly excludes `.env`, tokens, auth hashes, cookies, certificates, logs, and runtime SQLite databases. All published docs and diagrams use sanitized placeholders.
+- **Zero Public Inbound Ports**: Cloud-to-PC and mobile traffic stays inside an end-to-end encrypted private mesh; optional HTTPS PWA exposure enforces rate-limited scrypt/HMAC login and **Fail-Closed `503`** if credentials are unset.
+- **3-Tier Fail-Closed Policy Gate & Physical Read-Only Lock**:
+  - **Layer 1** blocks destructive deletions, force pushes, outbound messages, sensitive transactions, permission edits, and oversized GPUs deterministically at 0 tokens (permanently non-renewable);
+  - **Layer 2** separates natural-language context & read-only negations, paired with **`--read-only` triple-point physical hook locks** (cloud hook + local PC hook + daemon `evaluate_tool_call`) for popup-free exploration, plus **15m / 10-use session-scoped approval grants** that auto-revoke on session close;
+  - **Layer 3** runs a 0.5x async semantic second review (15s timeout) where any timeout, rate limit, malformed response, confidence `<0.85`, or risky steering **fails closed to human approval**.
+- **Untrusted Data Boundary & Mobile Handoff**: External web pages, emails, and mobile screens are framed as `<untrusted_data>` and blocked from directly mutating long-term memory; mobile automation via Agent-VScreen natively supports sensitive-app isolation and `handoff` takeover back to the main display for credentials/verification.
+- **Zero Secrets in Git**: `.gitignore` excludes `.env`, tokens, auth hashes, cookies, certificates, logs, and runtime SQLite databases. All published docs and diagrams use sanitized placeholders.
 
 ---
 
-## Shipped Capabilities (Production Baseline)
+## Shipped Capabilities (2026-11-29 v2 Production Baseline)
 
-| Capability | Status | Engineering Highlights |
+| Capability | Status | Engineering Highlights (`65.5k LOC` · `30 SQLite Tables` · `432 Tests Passing`) |
 |---|---|---|
-| **Web Dots PWA (`Gysa`)** | Shipped | Installable HTTPS PWA via Tailscale Funnel (`https://your-gysa.ts.net`); scrypt/HMAC auth with lockout & Fail-Closed protection; mobile bottom bar; live step cards; inline artifact preview. |
-| **Zero-Popup Main Chrome MV3 Bridge** | Shipped | Private MV3 extension + localhost token relay (`chrome.debugger` 1.3) with lazy tab attach, isolated background tab group, and `Browser.close` guard; verified across 60+ live tabs with zero debug popups. |
-| **Live Step Progress (Zero-LLM SSE)** | Shipped | Parses `agy --output-format stream-json` tool calls with coalescing & path redaction, streaming real-time execution steps over SSE to the PWA. |
-| **Floor Reply & Text-Selection Quote** | Shipped | Select any text snippet or reply to any message floor in Web Dots; verified quote metadata persists in SQLite and injects precise `[Quoted Context]` into Chief. |
-| **Quota Governance (Heatmap & Trend)** | Shipped | 0-token `/usage` quota pills + incremental transcript activity heatmap (7d/30d) + 10-minute sampled SVG trend curves. |
-| **Telegram Dual-Surface Control** | Shipped | Outbound long polling (zero open inbound ports), General delivery cards, per-project topic threads, inline approval/interrupt/queue buttons, bidirectional image & file transfer. |
-| **Tailscale Cloud–Local Delegation** | Shipped | Private tailnet execution on local PC (`max_concurrent=3`, Chrome mutex, offline queue protection, automatic reconnect recovery, Remote Control guardian). |
-| **On-Demand Headless Colab GPU** | Shipped | Headless L4 GPU execution (`h264_nvenc` / heavy compute) + Google Drive direct transfer, gated by approval rules and strict teardown guards. |
+| **Self-Hosted Web PWA + Push & FTS5** | Shipped (v2) | Zero public inbound ports with rate-limited scrypt/HMAC Fail-Closed auth; SSE foreground resync; **native RFC 8291/8292 Web Push** lock-screen alerts; **SQLite FTS5 `Ctrl+K` full-history search** with floor jump; XSS-safe GFM tables & 15s-lease 0-token schedule workbench. |
+| **3-Tier Fail-Closed Policy Gate & Read-Only Lock** | Shipped (v2) | **Layer 1** minimal zero-exemption command redlines → **Layer 2** context routing, **`--read-only` triple-point physical hook lock** & **15m/10-use session-scoped grants** → **Layer 3 0.5x async semantic review** (Fail-Closed on timeout/429/`<0.85`/untrusted steering). |
+| **Cloud + PC + Mobile Triad Execution** | Shipped (v2) | 24/7 lightweight cloud control plane (`git worktree` isolated concurrency + native `--after` / `--wake-chief-on-done` 0-token chaining + decoupled queue/offline self-healing) ↔ **4-slot local PC** (local hooks + 60+ tab zero-popup Main Chrome MV3 bridge reusing authorized sessions) ↔ **Agent-VScreen 2.0.1 mobile virtual display** (rootless, wireless, non-intrusive background display with native isolation & `handoff`). |
+| **Dual-Pool Balancing & On-Demand GPU** | Shipped (v2) | 0-token quota heatmaps & 10m trends; **automatic dual-pool load balancing** (offloads routine sub-sessions when primary weekly quota `<35%` and backup `≥20%`, logging `model_route_reason`); off-peak **0.5x async batch** anti-pollution nightly distillation (`skipped_empty`), read-only daily review & 3-node tool version drift watch; headless **Colab L4 + Drive direct transfer** with `try/finally` `Active: 0` guard. |
 
 ---
 
-## Frontier Benchmark Snapshot
+## Frontier Benchmark & Roadmap
 
-Summary from our cross-ecosystem benchmark ([full report in Chinese](docs/super-agent-research.md)):
+- Full cross-ecosystem benchmark (ZH): [docs/super-agent-research.md](docs/super-agent-research.md)
+- Production architecture audit (v1 baseline + **2026-11-29 v2 delivery receipt**) & P0/P1/P2 roadmap (ZH): [docs/gysa-roadmap.md](docs/gysa-roadmap.md)
 
-| Dimension | **Gysa (Current)** | **DeepSeek / DSH Super-agent** | **OpenAI Dots** | **OpenClaw** |
-|---|---|---|---|---|
-| **Core Model / Cost** | Gemini (`agy` + tiered Vertex/Flex, **0-token patrols**) | Model-agnostic Cordis harness | GPT-6 Astra / 6.1 Terra (`$100–$500/mo`) | BYO API key (Heartbeat token burn risk) |
-| **Entry Surfaces** | Web Dots PWA + Telegram Topics | GitHub / Feishu event streams + Local Web Panel | ChatGPT + Slack / Teams + Voice | Native IM (TG / WA / Slack / iMessage) |
-| **Cloud–Local Hybrid** | **Strong** (VPS + Local PC + Main Chrome + Colab L4) | Single-host prototype (BYOM vision in blog) | Cloud VM + Multi-PC desktop bridge | 100% local/VPS + companion nodes |
-| **Proactive / Ambient** | Basic (0-token Cron; **P1 focus**) | **Benchmark** (Gate + Assessment + `observe` shadow mode) | **Benchmark** (Read-only Proactive Research + Night Shift) | Heartbeat / Cron (prone to noise & burn) |
-| **Memory Model** | Plaintext Markdown + Git (**P1: SQLite FTS5 Blackboard**) | Append-only Event Log + High KV-Cache (no auto writeback) | Managed cloud memory (black-box, hard to audit) | Plaintext `SOUL.md` / `MEMORY.md` (delayed poisoning risk) |
-| **Security Boundary** | Zero inbound ports + Funnel Auth + Cloud Hooks (**P0: Local PC Hooks**) | Immutable `Mandate` + `observe` mode (no OS sandbox in prototype) | Custom Rules + Auto-Review + Cloud VM sandbox | High exposure incidents (`CVE-2026-25253`, ClawHavoc) |
-
----
-
-## Roadmap Overview
-
-Full architecture audit, 10-dimension capability matrix, pseudo-need anti-patterns, and quantitative acceptance criteria are documented in [docs/gysa-roadmap.md](docs/gysa-roadmap.md).
-
-- **P0 — Hardening, Baseline Consolidation & Daily Friction Removal (Weeks 1–2)**
-  - Consolidate cloud & local worker code with automated test/deploy/restart guardrails; fix non-ASCII filename `core.quotepath` Git memory sync bug & public Funnel URLs.
-  - Close local PC security parity: deploy local `PreToolUse` / `PreInvocation` hooks, strip secret env vars from child processes, reserve **+1 Human-Priority execution slot**, and add a 15-min Colab orphan watchdog + 4-exit-code external health monitor.
-  - Add Telegram/PWA voice input, merge cloud + local PC quota heatmaps, and split the web dashboard into zero-build ES Modules with SSE-first updates.
-- **P1 — Paradigm Leap: Event-Driven Proactive Super Agent (Weeks 3–6)**
-  - Build a **0-Token Event Router (`event_router.py`)** with DSH-style **Gate + Assessment**, **`off / observe / draft / auto`** progressive autonomy, immutable **`Mandate`**, and SQLite transactional **`Effects` / `Outbox` + `inputsRead`** watermark.
-  - Ship **Read-Only Morning Briefings + One-Click Draft Approvals** wired to high-signal personal feeds (IM `@mentions`/approvals, calendar/tasks, repo/CI signals).
-  - Upgrade memory to **SQLite `project_blackboard` + FTS5 retrieval + anti-poisoning Nightly Memory Distiller**; decouple orchestrator services, enforce **Chief de-planning (≤30-word routing summary)**, and add **Interactive Planning Cards + `--verify` read-only Verifier gate**.
-- **P2 — Endgame: Sovereign Personal Digital Chief-of-Staff OS (Months 2–3)**
-  - **Skill Distillation & Golden-Case Eval Flywheel**: distill repeated successful workflows into reviewed Playbooks/Skills; gate self-upgrades via sandbox branch + regression suite.
-  - **Multi-Node Elastic Scheduler**: dynamically route tasks across VPS, desktop PCs, mobile triggers, and Colab pipelines based on live node state and quota burn rate.
-  - **Ambient Co-Piloting & Voice Duplex**: audio morning briefings, parameter-editable approval cards, and seamless mobile-to-PC context handoff.
+### Upcoming Build-in-Public Releases
+- **Sanitized Decoupled Templates**: Progressive extraction of reusable standalone templates (3-Tier Fail-Closed Policy Gate ruleset, Colab `try/finally` zero-leak teardown guard, zero-popup Chrome MV3 bridge guide).
+- **Continued Refactoring & P2 Flywheel**: Progressive modularization of monolithic dashboard/orchestrator files, automated Playbook/Skill distillation with golden-case eval regression gates, and voice duplex briefings.
 
 ---
 
@@ -172,11 +142,12 @@ Full architecture audit, 10-dimension capability matrix, pseudo-need anti-patter
 
 | Path | Description |
 |---|---|
-| [README.md](README.md) | Project overview, visual architecture, design principles, security guardrails, and roadmap (this file) |
-| [docs/assets/architecture.png](docs/assets/architecture.png) | 4K (3840×2160, 16:9) sanitized Cloud–Local Super Agent architecture diagram |
-| [docs/super-agent-research.md](docs/super-agent-research.md) | Deep-dive benchmark report (ZH): DeepSeek/DSH Super-agent, OpenAI Dots, Claude Duet/Cowork, Manus, OpenClaw, Devin Bots & Perplexity Multiagent |
-| [docs/gysa-roadmap.md](docs/gysa-roadmap.md) | Production architecture audit (ZH), 10-dimension benchmark matrix, pseudo-need analysis, and P0/P1/P2 roadmap |
-| [STATE.md](STATE.md) | Current milestone baseline and upcoming phases |
+| [README.md](README.md) | Project overview, v2 4K visual architecture, design principles, security guardrails, and shipped baseline |
+| [docs/assets/architecture.png](docs/assets/architecture.png) | 4K v2 (3840×2160, 16:9) dark-mode sanitized 5-layer Cloud–PC–Mobile architecture diagram |
+| [docs/assets/architecture_v1_light.png](docs/assets/architecture_v1_light.png) | Archived v1 (2026-11-27) light-mode 4K architecture diagram for evolution comparison |
+| [docs/super-agent-research.md](docs/super-agent-research.md) | Deep-dive benchmark report (ZH) across frontier Super Agent architectures |
+| [docs/gysa-roadmap.md](docs/gysa-roadmap.md) | Production architecture audit (v1 → v2 receipt), 10-dimension matrix, pseudo-need analysis, and P0/P1/P2 roadmap |
+| [STATE.md](STATE.md) | Current v2 milestone baseline (2026-11-29) and upcoming phases |
 | [INDEX.md](INDEX.md) | Repository directory index |
 | [LICENSE](LICENSE) | MIT License |
 | [.gitignore](.gitignore) | Strict exclusion rules for secrets, runtime databases, logs, and caches |

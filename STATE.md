@@ -1,26 +1,24 @@
 # Gemini Super Agent (`Gysa`) Project State
 
-- **Last Updated**: 2026-11-28
-- **Current Phase**: Public Architecture Showcase & Pre-Release Polish (4K Diagram + README Refresh + OPSEC Verified)
+- **Last Updated**: 2026-11-29
+- **Current Phase**: **v2 5-Layer Cloud + PC + Mobile Triad Architecture Showcase** (`65.5k LOC` · `30 SQLite Tables` · `432 Unit Tests Passing` · Dark 4K v2 Diagram & Public README Synchronized · OPSEC Verified)
 
-## Current Baseline
+## Current v2 Baseline (2026-11-29)
 
-1. **Repository & Public Showcase Ready**: Public repository scaffolded under MIT License with `README.md`, `STATE.md`, `INDEX.md`, `LICENSE`, `.gitignore`, 4K sanitized visual architecture diagram (`docs/assets/architecture.png`), `docs/super-agent-research.md`, and `docs/gysa-roadmap.md`.
-2. **Frontier Super Agent Benchmark Completed** (`docs/super-agent-research.md`):
-   - **DeepSeek / DSH Super-agent**: Verified primary source architecture of `deepseek-ai/deepseek-harness` (Cordis composable runtime) and `deepseek-ai/dsh-superagent-prototype` (single-writer Engine, transactional `Effects`/`Outbox`, dual-path admission, `observe` shadow mode, immutable `Mandate`, +1 human-priority slot, 5-second background shell demotion), debunking 3 widespread community misconceptions.
-   - **OpenAI Dots & Unified-Entry Frontier**: Benchmarked OpenAI Dots, Claude Duet/Cowork/Dispatch/Code, Manus, OpenClaw (including `CVE-2026-25253`, ClawHavoc, and Heartbeat token-burn lessons), Cognition Devin Bots, and Perplexity Computer Multiagent.
-3. **Production Architecture Audit & Roadmap Completed** (`docs/gysa-roadmap.md`):
-   - Documented current shipped capabilities (Web Dots PWA, zero-popup Main Chrome MV3 CDP bridge, Zero-LLM `stream-json` live step SSE, floor reply/text-selection quote, 0-token `agy` quota heatmap & 10m trend curves, Tailscale cloud-local delegation, headless Colab L4 GPU).
-   - Identified 4 immediate P0 hardening items (local PC hook parity, `core.quotepath=false` fix for non-ASCII Git memory sync, unified deploy/release pipeline, and 15-minute Colab orphan watchdog) alongside P1/P2 paradigm leaps.
+1. **v2 Architecture Showcase & Public Sync Complete**:
+   - Upgraded `docs/assets/architecture.png` to the dark-mode **4K v2 5-Layer Triad Architecture Diagram** (original v1 light diagram archived at `docs/assets/architecture_v1_light.png`);
+   - Refreshed `README.md`, `docs/gysa-roadmap.md` (added v1 → v2 delivery receipt preserving original v1 audit), and `INDEX.md`, with an explicit MIT Repository Scope Notice clarifying that only sanitized architecture, research, roadmap, and upcoming reusable templates are published.
+2. **P0 Hardening & P1 Paradigm Leaps Shipped in Production (`24k → 65.5k LOC`, `66 → 432 Passed Tests`)**:
+   - **Pure Self-Hosted Web PWA Entry**: Zero public inbound ports + rate-limited scrypt/HMAC Fail-Closed auth + SSE foreground resync + **native RFC 8291/8292 Web Push** lock-screen alerts + **SQLite FTS5 `Ctrl+K`** cross-project floor-jump search + XSS-safe GFM tables + 15s-lease 0-token schedule workbench;
+   - **Deterministic Control Plane & Concurrency**: Expanded to **30 SQLite WAL + FTS5 tables** with transactional `Outbox`, `git worktree` isolated multi-agent coding, native `--after` / `--wake-chief-on-done` 0-token session chaining, and decoupled busy-queue TTL vs offline self-healing;
+   - **3-Tier Fail-Closed Policy Gate & Physical Read-Only Lock**: Layer 1 minimal command redlines (non-renewable) + Layer 2 context routing + **`--read-only` triple-point physical hook lock** (popup-free exploration fast-pass) + **15m/10-use session-scoped approval grants** + **Layer 3 0.5x async semantic second review** (default-on Fail-Closed);
+   - **Cloud + PC + Mobile Triad Execution**: 4-slot local PC with local `PreToolUse` hooks & 60+ tab zero-popup Chrome MV3 bridge + rootless wireless mobile virtual display via open-source **Agent-VScreen 2.0.1** (non-intrusive background `VirtualDisplay` with native sensitive-app isolation & `handoff` takeover);
+   - **Dual-Pool Tiered Compute & Governance**: Automatic dual-pool quota load balancing (`<35%` primary → backup pool offload with `model_route_reason`), off-peak 0.5x anti-pollution nightly distillation (`skipped_empty` zero-noise), 03:00 read-only daily review, 3-node tool version drift watch, and headless Colab L4 `try/finally` `Active: 0` guard.
 
 ## Next Milestones
 
-1. **P0 (Weeks 1–2 — Hardening & Baseline Consolidation)**:
-   - Consolidate cloud & local worker code with automated deploy/test/restart pipeline; fix `core.quotepath=false` for non-ASCII memory sync & Funnel link configuration.
-   - Deploy local PC `PreToolUse`/`PreInvocation` hooks, child-process secret env stripping, +1 human-priority execution slot, 15-min Colab orphan watchdog, and 4-exit-code external health monitor.
-   - Ship voice input (Telegram/PWA), merged cloud+local quota heatmap, and zero-build ES Modules split for the web dashboard.
-2. **P1 (Weeks 3–6 — Event-Driven Proactive Super Agent)**:
-   - Build 0-Token Event Router (`Gate + Assessment`, `off / observe / draft / auto`, immutable `Mandate`) + SQLite transactional `Effects`/`Outbox` & `inputsRead` watermark.
-   - Ship Read-Only Morning Briefings + One-Click Draft Approvals, SQLite `project_blackboard` + FTS5 + anti-poisoning Nightly Memory Distiller, Chief de-planning (≤30-word routing summary), Interactive Planning cards, and `--verify` read-only Verifier gate.
-3. **P2 (Months 2–3 — Sovereign Personal Digital Chief-of-Staff OS)**:
-   - Automated Playbook/Skill distillation + golden-case regression eval flywheel, multi-node elastic scheduling, and voice duplex ambient co-piloting.
+1. **Sanitized Reusable Template Releases (Build-in-Public Series)**:
+   - Publish standalone sanitized templates for the **3-Tier Fail-Closed Policy Gate** ruleset and **Colab headless GPU `try/finally` zero-leak teardown guard**.
+2. **P2 Refactoring & Self-Evolving Flywheel**:
+   - Progressively decompose monolithic dashboard/orchestrator modules into smaller ES/Python units;
+   - Build automated Playbook/Skill distillation gated by golden-case regression suites and voice duplex morning briefings.

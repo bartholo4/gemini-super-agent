@@ -1,9 +1,24 @@
 # Gysa 现状架构审计、十维能力对标与下一代演进路线图（P0 / P1 / P2）
 
 - **审计与规划对象**：**Gysa**（Gemini Super Agent — 自建云地协同个人 Super Agent 控制台）
-- **基准日期**：2026-11-27
-- **核查依据**：对当前云端控制面、本地执行节点（`local-pc`）、零弹窗主 Chrome MV3 桥接组件与运行态日志进行全链路源码级只读审计；外部标杆数据已与 [`docs/super-agent-research.md`](super-agent-research.md)（DeepSeek/DSH Super-agent + OpenAI Dots / Claude Duet / Manus / OpenClaw / Devin Bots / Perplexity Multiagent）全口径对齐。
-- *注：文中所有网络地址、主机名与文件路径均为公开发布脱敏占位符（如 `https://your-gysa.ts.net`、`/path/to/workspace`）。*
+- **v1 初审日期**：2026-11-27 ｜ **v2 演进回执更新**：**2026-11-29**
+- **核查依据**：对当前云端控制面、本地执行节点（`local-pc`）、零弹窗主 Chrome MV3 桥接组件与运行态日志进行全链路源码级只读审计；外部标杆数据已与 [`docs/super-agent-research.md`](super-agent-research.md) 全口径对齐。
+- *注：文中所有网络地址、主机名与文件路径均为公开发布脱敏占位符（如 `/path/to/workspace`、`cloud-vps`、`local-pc`）。*
+
+---
+
+## 0. 2026-11-29 v2 演进回执（v1 审计 → v2 生产落地对照）
+
+> 以下保留 2026-11-27 原始审计正文作为 Build-in-Public 历史切片。在初审完成后的 48 小时内，依托 `git worktree` 多 Agent 隔离并发与单测门禁，Gysa 生产系统已从 **~24,000 行 / 13 表 / 66 单测** 演进至 **~65,538 行（51 模块）/ 30 表（SQLite WAL + 双 FTS5）/ 432 项自动化单测全绿**，完成了 P0 全部隐患封口与 P1 核心范式跃迁：
+>
+> | 审计项 / 演进目标 | 2026-11-27 审计态 | 2026-11-29 v2 实测态 |
+> |---|---|---|
+> | **本地节点安全护栏与只读锁（P0-2）** | 本地节点缺工具级 Hook | ✅ **已落地**：云端/本地节点/守护进程三点硬钩子 + **三层 Fail-Closed Policy Gate**（L1 零豁免硬红线 + L2 语境分流 + **L3 0.5x 异步语义二审默认开闸**）+ **`--read-only` 物理只读锁**（探索免弹窗快通）+ **15m/10次会话限时放行** |
+> | **自托管 Web PWA 体验与触达（P0-3）** | 无锁屏推送、无全库检索 | ✅ **已落地**：SSE 前台重连自愈 + **原生 RFC 8291/8292 Web Push 锁屏推送** + **SQLite FTS5 `Ctrl+K` 毫秒级跳楼层** + XSS 安全 GFM 真表格 + 15s 租约 0-Token 调度工作台 |
+> | **事件路由、事务 Outbox 与并发编排（P1-1 / P1-3）** | 单跳星型、无事务 Outbox、队列超时混同离线 | ✅ **已落地**：30 表 SQLite WAL 事务 `Outbox` + 0-Token 事件路由器 + `git worktree` 隔离并发 + **原生 `--after` / `--wake-chief-on-done` 0-Token 会话级联** + 忙排队 TTL 与离线语义拆耦自愈 |
+> | **结构化记忆黑板与夜间复盘（P1-2）** | 扁平静态 Markdown | ✅ **已落地**：`project_blackboard` + 双 FTS5 + `<untrusted_data>` 隔离清洗 + 02:30 0.5x 防污染夜间蒸馏（空蒸馏标 `skipped_empty`）+ 03:00 只读日复盘 & 三端工具版本漂移巡检 |
+> | **三端执行扩展与双池算力均衡（P2 提前落地）** | 仅云 + PC 两翼、单池消耗 | ✅ **已落地**：接入开源 **Agent-VScreen 2.0.1** 免 Root/免 USB 手机独立虚拟副屏（原生敏感应用隔离 & `handoff` 人工边界）+ **双订阅池自动水位负载均衡**（主池 `<35%` 自动分流至备用池并留痕 `model_route_reason`） |
+> | **仍在途工程债（坦诚保留）** | `dashboard.py` / `orchestrator.py` 单体偏大；Playbook 技能蒸馏待建 | ⏳ **继续推进**：单体前端与核心编排器渐进模块化拆解、独立脱敏模板释出与 P2 黄金用例评测飞轮 |
 
 ---
 
